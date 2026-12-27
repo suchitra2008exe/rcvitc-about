@@ -1,0 +1,718 @@
+
+/* =========================================
+   EXPLORE RCVITC
+========================================= */
+
+.exploreSection {
+  position: relative;
+  width: 100%;
+  padding: 100px 5% 120px;
+  background: #0d0d0d;
+  color: #fff;
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.sectionHeading {
+  text-align: center;
+  margin: 0 auto 35px;
+}
+
+.sectionHeading > span {
+  color: #aeb4ba;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+.sectionHeading h2 {
+  margin-top: 14px;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.sectionHeading p {
+  color: #b9bec4;
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+/* =========================================
+   FLOATING LABEL AREA
+========================================= */
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 540px;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+}
+
+.pillPosition {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.visionPosition {
+  left: 26%;
+  top: 22%;
+  width: 37%;
+  rotate: -2deg;
+}
+
+.missionPosition {
+  left: 74%;
+  top: 23%;
+  width: 34%;
+  rotate: 2deg;
+}
+
+.storyPosition {
+  left: 50%;
+  top: 50%;
+  width: 43%;
+  rotate: 1.5deg;
+}
+
+.achievementPosition {
+  left: 28%;
+  top: 78%;
+  width: 39%;
+  rotate: -2.5deg;
+}
+
+.nextPosition {
+  left: 75%;
+  top: 77%;
+  width: 36%;
+  rotate: 2deg;
+}
+
+/* =========================================
+   FLOATING LABELS
+========================================= */
+
+.pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  min-height: 76px;
+  padding: 0 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  border: 1px solid transparent;
+  border-radius: 18px;
+
+  font-size: clamp(13px, 1.5vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  cursor: pointer;
+
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+
+  transition:
+    transform 350ms ease,
+    box-shadow 350ms ease,
+    background 350ms ease,
+    border-color 350ms ease;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.lightPill {
+  background: #f0f0f0;
+  color: #111;
+}
+
+.darkPill {
+  background: #252525;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.pill:hover,
+.pill:focus-visible {
+  z-index: 5;
+
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    scale(1.045)
+    translateY(-3px);
+
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4);
+  outline: none;
+}
+
+/* Image reveal */
+
+.pillImage {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.pillImagePhoto {
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 750ms ease;
+}
+
+.pillImageOverlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background: linear-gradient(
+    100deg,
+    rgba(0, 0, 0, 0.72),
+    rgba(0, 0, 0, 0.32)
+  );
+
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.pill:hover .pillImage,
+.pill:focus-visible .pillImage {
+  opacity: 1;
+}
+
+.pill:hover .pillImageOverlay,
+.pill:focus-visible .pillImageOverlay {
+  opacity: 1;
+}
+
+.pill:hover .pillImagePhoto,
+.pill:focus-visible .pillImagePhoto {
+  transform: scale(1.12);
+}
+
+.pillText,
+.pillMark {
+  position: relative;
+  z-index: 2;
+  transition: color 300ms ease, text-shadow 300ms ease;
+}
+
+.pill:hover .pillText,
+.pill:hover .pillMark,
+.pill:focus-visible .pillText,
+.pill:focus-visible .pillMark {
+  color: #fff;
+  text-shadow: 0 2px 9px rgba(0, 0, 0, 0.5);
+}
+
+.pillMark {
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-9px);
+  }
+}
+
+/* =========================================
+   POPUP BACKDROP
+========================================= */
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(9px);
+
+  animation: backdropIn 250ms ease;
+}
+
+/* =========================================
+   POPUP PANEL
+========================================= */
+
+.modal {
+  width: min(100%, 1100px);
+  max-height: 86vh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+
+  background: #171717;
+  color: #fff;
+
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.7),
+    0 8px 25px rgba(0, 0, 0, 0.3);
+
+  animation: modalIn 350ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Fixed header */
+
+.modalHeader {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 19px 28px;
+
+  background: #171717;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modalHeader > span {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #aeb4ba;
+  font-weight: 600;
+}
+
+.closeButton {
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: #292929;
+  color: #fff;
+
+  font-size: 27px;
+  cursor: pointer;
+
+  transition: background 200ms ease;
+}
+
+.closeButton:hover {
+  background: #444;
+}
+
+/* Only the content area scrolls */
+
+.modalBody {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  padding: clamp(24px, 4vw, 48px);
+
+  scrollbar-width: thin;
+  scrollbar-color: #555 #171717;
+}
+
+.modalBody::-webkit-scrollbar {
+  width: 7px;
+}
+
+.modalBody::-webkit-scrollbar-track {
+  background: #171717;
+}
+
+.modalBody::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+.modalBody > h2 {
+  text-align: center;
+  font-size: clamp(25px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+/* =========================================
+   VISION AND MISSION
+========================================= */
+
+.visionMissionContent {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.panelIntro {
+  max-width: 760px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.panelEyebrow {
+  display: block;
+  margin-bottom: 15px;
+
+  color: #9fa5ab;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.panelLead {
+  color: #e5e8eb;
+  font-size: clamp(18px, 2vw, 25px);
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+/* Main photograph */
+
+.panelImageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+
+  margin: 0 0 45px;
+  overflow: hidden;
+  border-radius: 13px;
+
+  background: #252525;
+}
+
+.panelImage {
+  object-fit: cover;
+  transition: transform 700ms ease;
+}
+
+.panelImageWrap:hover .panelImage {
+  transform: scale(1.025);
+}
+
+.imageCaption {
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  z-index: 2;
+
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Supporting content */
+
+.panelDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  padding-bottom: 35px;
+}
+
+.panelDetails article {
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.detailNumber {
+  color: #92999f;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+}
+
+.panelDetails h3 {
+  margin-top: 14px;
+  color: #fff;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 700;
+}
+
+.panelDetails p {
+  margin-top: 12px;
+  color: #bfc4c9;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.panelFooter {
+  padding: 20px 0 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: #777e84;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+/* =========================================
+   OTHER POPUP PLACEHOLDERS
+========================================= */
+
+.infoContent {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.placeholderText {
+  color: #d0d4d8;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.photoPlaceholder {
+  min-height: 220px;
+
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+  text-align: center;
+
+  color: #aeb4ba;
+  background: #202020;
+  font-size: 14px;
+}
+
+.placeholderGallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.galleryTile {
+  min-width: 0;
+}
+
+.galleryTile .photoPlaceholder {
+  min-height: 180px;
+}
+
+.galleryTile h3 {
+  margin-top: 15px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .exploreSection {
+    padding: 75px 5% 85px;
+  }
+
+  .stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px 0;
+  }
+
+  .pillPosition {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    rotate: 0deg;
+    transform: none;
+    animation: none;
+  }
+
+  .pill {
+    min-height: 68px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+
+  .modalBackdrop {
+    padding: 12px;
+  }
+
+  .modal {
+    max-height: 90vh;
+    border-radius: 16px;
+  }
+
+  .modalHeader {
+    padding: 14px 18px;
+  }
+
+  .modalBody {
+    padding: 24px 18px;
+  }
+
+  .panelIntro {
+    margin-bottom: 25px;
+  }
+
+  .panelImageWrap {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 30px;
+  }
+
+  .panelDetails {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .infoContent {
+    grid-template-columns: 1fr;
+  }
+
+  .placeholderGallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pillPosition {
+    animation: none !important;
+  }
+
+  .pill,
+  .pillImage,
+  .pillImagePhoto,
+  .pillImageOverlay,
+  .panelImage,
+  .modal,
+  .modalBackdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Actual gallery photographs */
+
+.galleryImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #252525;
+}
+
+.galleryImage img {
+  transition: transform 600ms ease;
+}
+
+.galleryImage:hover img {
+  transform: scale(1.06);
+}
+
+.placeholderStoryImage {
+  width: 100%;
+  height: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galleryImage img {
+    transition: none !important;
+  }
+}
+/* Clean bullet list for Vision and Mission */
+
+.panelList {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.panelList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 17px 0;
+
+  color: #d0d4d8;
+  font-size: 15px;
+  line-height: 1.7;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition: color 250ms ease, padding-left 250ms ease;
+}
+
+.panelList li:hover {
+  color: #ffffff;
+  padding-left: 5px;
+}
+
+.listMarker {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: 10px;
+
+  border-radius: 50%;
+  background: #aeb4ba;
+}
