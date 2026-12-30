@@ -1741,9 +1741,9 @@ function CircularSocialSection() {
 
 function UpdatesLoopSection() {
   return (
-    <section className="w-full overflow-hidden bg-[#0D0D0D] py-12 text-white">
+    <section className="w-full overflow-hidden bg-[#0D0D0D] py-6 text-white">
       <CurvedLoop
-        marqueeText="STAY TUNED FOR UPDATES"
+        marqueeText="STAY TUNED FOR UPDATES -"
         speed={1.5}
         curveAmount={0}
         direction="left"
@@ -1907,7 +1907,7 @@ export default function ExploreHub() {
 
       <FacultyCoordinatorSection />
 
-      {/* <ReachUsSection /> */}
+      <ReachUsSection /> 
 
       <CircularSocialSection />
 
